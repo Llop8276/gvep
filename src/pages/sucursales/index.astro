@@ -1,0 +1,114 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import BranchCard from '../../components/BranchCard.astro';
+import { branches } from '../../data/branches';
+---
+
+<MainLayout
+  title="Nuestras sucursales | GVEP"
+  description="Conoce las cinco sucursales del Grupo Veterinario de Especialidades de Puebla."
+>
+
+  <section class="branches-page">
+
+    <div class="container">
+
+      <header class="page-header">
+
+        <span class="eyebrow">
+          NUESTRA RED VETERINARIA
+        </span>
+
+        <h1>
+          Nuestras sucursales
+        </h1>
+
+        <p>
+          Cinco identidades de servicio, una misma filosofía
+          de excelencia médica y compromiso con la vida.
+        </p>
+
+      </header>
+
+      <div class="branches-grid">
+
+        {branches.map((branch) => (
+          <BranchCard branch={branch} />
+        ))}
+
+      </div>
+
+      <div class="branches-footer">
+        <p>
+          Grupo Veterinario de Especialidades de Puebla
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+</MainLayout>
+
+<style>
+  .branches-page {
+    padding: 85px 0 110px;
+  }
+
+  .page-header {
+    max-width: 720px;
+    margin: 0 auto 60px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: block;
+    color: var(--color-secondary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+  }
+
+  .page-header h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--color-primary-dark);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .page-header p {
+    color: var(--color-text-muted);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  .branches-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+  }
+
+  .branches-footer {
+    text-align: center;
+    margin-top: 65px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 950px) {
+    .branches-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .branches-page {
+      padding: 55px 0 75px;
+    }
+
+    .branches-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

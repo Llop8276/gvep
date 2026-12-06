@@ -1,0 +1,839 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+
+import {
+  Stethoscope,
+  Hospital,
+  Scissors,
+  ScanLine,
+  FlaskConical,
+  Syringe,
+  Smile,
+  Cat,
+  Sparkles,
+  BedDouble,
+  Pill,
+  HeartHandshake,
+  PawPrint,
+  Activity,
+  ShoppingBag,
+  ArrowRight,
+  ShieldCheck,
+  HeartPulse
+} from 'lucide-astro';
+
+const services = [
+  {
+    number: '01',
+    name: 'Medicina veterinaria general',
+    description:
+      'Atención médica para el cuidado, diagnóstico y seguimiento de la salud de los animales de compañía.',
+    details: [
+      'Consulta médica general',
+      'Diagnóstico y tratamiento de enfermedades',
+      'Consultas de seguimiento',
+      'Atención geriátrica',
+      'Control de enfermedades crónicas',
+      'Asesoría nutricional',
+      'Certificados de salud'
+    ],
+    icon: Stethoscope
+  },
+  {
+    number: '02',
+    name: 'Hospitalización y urgencias',
+    description:
+      'Atención de pacientes que requieren valoración, estabilización, vigilancia y cuidados médicos.',
+    details: [
+      'Atención de urgencias',
+      'Emergencias 24 horas en unidades habilitadas',
+      'Hospitalización',
+      'Cuidados intensivos y monitoreo',
+      'Fluidoterapia',
+      'Estabilización de pacientes críticos',
+      'Manejo del dolor',
+      'Cuidados postoperatorios'
+    ],
+    icon: Hospital
+  },
+  {
+    number: '03',
+    name: 'Cirugía veterinaria',
+    description:
+      'Procedimientos quirúrgicos orientados al tratamiento de diferentes condiciones médicas.',
+    details: [
+      'Cirugía general',
+      'Esterilización canina y felina',
+      'Cirugía de tejidos blandos',
+      'Cirugía de urgencia',
+      'Traumatología y ortopedia',
+      'Extracción de tumores',
+      'Procedimientos especializados',
+      'Valoración prequirúrgica'
+    ],
+    icon: Scissors
+  },
+  {
+    number: '04',
+    name: 'Diagnóstico por imagen',
+    description:
+      'Estudios de imagen que contribuyen a la evaluación y seguimiento de la salud de los pacientes.',
+    details: [
+      'Radiografías (rayos X)',
+      'Ultrasonido abdominal',
+      'Ultrasonido diagnóstico',
+      'Estudios de seguimiento clínico'
+    ],
+    icon: ScanLine
+  },
+  {
+    number: '05',
+    name: 'Laboratorio clínico veterinario',
+    description:
+      'Estudios de laboratorio que apoyan la identificación y evaluación de diferentes condiciones de salud.',
+    details: [
+      'Biometría hemática',
+      'Química sanguínea',
+      'Examen general de orina',
+      'Coproparasitoscópicos',
+      'Pruebas rápidas de enfermedades infecciosas',
+      'Perfiles prequirúrgicos',
+      'Citología',
+      'Estudios diagnósticos especializados'
+    ],
+    icon: FlaskConical
+  },
+  {
+    number: '06',
+    name: 'Medicina preventiva',
+    description:
+      'Acciones orientadas a prevenir enfermedades y favorecer una vida saludable para las mascotas.',
+    details: [
+      'Vacunación canina y felina',
+      'Desparasitación interna y externa',
+      'Control de pulgas y garrapatas',
+      'Programas preventivos',
+      'Control de peso',
+      'Orientación sobre tenencia responsable'
+    ],
+    icon: Syringe
+  },
+  {
+    number: '07',
+    name: 'Odontología veterinaria',
+    description:
+      'Evaluación y cuidado de la salud bucal de los animales de compañía.',
+    details: [
+      'Valoración dental',
+      'Profilaxis y limpieza dental con ultrasonido',
+      'Extracciones',
+      'Atención de enfermedad periodontal',
+      'Prevención de enfermedades bucales'
+    ],
+    icon: Smile
+  },
+  {
+    number: '08',
+    name: 'Medicina felina especializada',
+    description:
+      'Atención veterinaria enfocada en las necesidades particulares de los gatos.',
+    details: [
+      'Consulta para gatos',
+      'Prevención',
+      'Diagnóstico y tratamiento de enfermedades felinas',
+      'Hospitalización',
+      'Cirugía',
+      'Vacunación y desparasitación',
+      'Manejo de bajo estrés'
+    ],
+    icon: Cat
+  },
+  {
+    number: '09',
+    name: 'Estética canina y felina',
+    description:
+      'Servicios de higiene y cuidado estético adaptados al temperamento y bienestar de cada paciente.',
+    details: [
+      'Baño y secado para perros y gatos',
+      'Corte de pelo según raza y necesidades',
+      'Cepillado y desenredado',
+      'Corte y limado de uñas',
+      'Limpieza externa de oídos',
+      'Baños medicados bajo indicación veterinaria',
+      'Cuidado e higiene de piel y pelaje'
+    ],
+    icon: Sparkles
+  },
+  {
+    number: '10',
+    name: 'Pensión y estancia para mascotas',
+    description:
+      'Alternativas de hospedaje temporal y cuidados básicos durante la estancia de las mascotas.',
+    details: [
+      'Pensión canina y felina',
+      'Hospedaje temporal',
+      'Alimentación y cuidados básicos',
+      'Supervisión durante la estancia'
+    ],
+    icon: BedDouble
+  },
+  {
+    number: '11',
+    name: 'Farmacia y productos veterinarios',
+    description:
+      'Productos destinados al cuidado, higiene y bienestar de los animales de compañía.',
+    details: [
+      'Medicamentos veterinarios',
+      'Antiparasitarios',
+      'Productos de higiene',
+      'Alimentos especializados',
+      'Suplementos nutricionales',
+      'Artículos para mascotas'
+    ],
+    icon: Pill
+  },
+  {
+    number: '12',
+    name: 'Servicios funerarios para mascotas',
+    description:
+      'Acompañamiento y orientación a las familias durante el proceso de despedida de sus mascotas.',
+    details: [
+      'Servicio de incineración',
+      'Orientación y acompañamiento a propietarios',
+      'Gestión de servicios funerarios'
+    ],
+    icon: HeartHandshake
+  },
+  {
+    number: '13',
+    name: 'Atención a especies de compañía',
+    description:
+      'Atención a diferentes especies de compañía, de acuerdo con la disponibilidad profesional.',
+    details: [
+      'Perros',
+      'Gatos',
+      'Conejos',
+      'Roedores',
+      'Aves de compañía',
+      'Reptiles',
+      'Otras especies no convencionales'
+    ],
+    icon: PawPrint
+  },
+  {
+    number: '14',
+    name: 'Servicios de especialidad veterinaria',
+    description:
+      'Áreas de atención especializada para la evaluación y tratamiento de distintas condiciones médicas.',
+    details: [
+      'Medicina interna',
+      'Dermatología',
+      'Traumatología y ortopedia',
+      'Cardiología',
+      'Oftalmología',
+      'Neurología',
+      'Oncología',
+      'Anestesiología',
+      'Medicina de animales no convencionales'
+    ],
+    icon: Activity
+  },
+  {
+    number: '15',
+    name: 'Accesorios y alimentos para mascotas',
+    description:
+      'Productos para la alimentación, cuidado, entretenimiento y comodidad de los animales de compañía.',
+    details: [
+      'Alimentos para perros y gatos',
+      'Alimentos premium y superpremium',
+      'Dietas de prescripción y terapéuticas',
+      'Premios y snacks',
+      'Suplementos',
+      'Collares, correas y pecheras',
+      'Camas, casas y transportadoras',
+      'Juguetes',
+      'Comederos y bebederos',
+      'Ropa y productos de higiene',
+      'Areneros, rascadores y arena sanitaria',
+      'Accesorios para pequeñas especies'
+    ],
+    icon: ShoppingBag
+  }
+];
+---
+
+<MainLayout
+  title="Servicios veterinarios | GVEP - Grupo Veterinario de Especialidades de Puebla"
+  description="Conoce las 15 categorías de servicios del Grupo Veterinario de Especialidades de Puebla."
+>
+  <!-- HERO -->
+  <section class="services-hero">
+    <div class="container hero-content">
+      <span class="eyebrow">NUESTROS SERVICIOS</span>
+
+      <h1>
+        Cuidado integral,
+        <span>compromiso en cada etapa.</span>
+      </h1>
+
+      <p>
+        Atención médica veterinaria, prevención, bienestar y productos
+        para mascotas. Conoce las áreas que integran nuestro catálogo
+        institucional de servicios.
+      </p>
+
+      <a href="#catalogo" class="hero-button">
+        Explorar servicios
+        <ArrowRight size={19} />
+      </a>
+
+      <div class="hero-stats">
+        <div>
+          <strong>15</strong>
+          <span>Categorías de servicios</span>
+        </div>
+
+        <div>
+          <strong>05</strong>
+          <span>Sucursales GVEP</span>
+        </div>
+
+        <div>
+          <strong>01</strong>
+          <span>Compromiso con la vida</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRODUCCIÓN -->
+  <section class="intro-section">
+    <div class="container intro-grid">
+      <div>
+        <span class="section-label">ATENCIÓN VETERINARIA</span>
+
+        <h2>
+          Diferentes áreas de atención,
+          <span>una misma filosofía.</span>
+        </h2>
+      </div>
+
+      <p>
+        Nuestro catálogo reúne diferentes categorías relacionadas
+        con la medicina veterinaria, el diagnóstico, la prevención,
+        el cuidado y el bienestar de los animales de compañía.
+      </p>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section class="catalog-section" id="catalogo">
+    <div class="container">
+      <div class="catalog-heading">
+        <div>
+          <span class="section-label">CATÁLOGO INSTITUCIONAL</span>
+          <h2>Conoce nuestros servicios</h2>
+          <p>
+            Explora las diferentes categorías que forman parte
+            de nuestra oferta institucional.
+          </p>
+        </div>
+
+        <span class="catalog-count">15 CATEGORÍAS</span>
+      </div>
+
+      <div class="services-grid">
+        {services.map((service) => {
+          const Icon = service.icon;
+
+          return (
+            <article class="service-card" id={`servicio-${service.number}`}>
+              <div class="card-top">
+                <span class="service-number">{service.number}</span>
+
+                <div class="service-icon">
+                  <Icon size={27} strokeWidth={1.8} />
+                </div>
+              </div>
+
+              <h3>{service.name}</h3>
+
+              <p class="service-description">
+                {service.description}
+              </p>
+
+              <div class="service-details">
+                <span class="details-label">INCLUYE</span>
+
+                <ul>
+                  {service.details.map((detail) => (
+                    <li>{detail}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- DISPONIBILIDAD -->
+  <section class="availability-section">
+    <div class="container availability-grid">
+      <div class="availability-icon">
+        <ShieldCheck size={38} />
+      </div>
+
+      <div class="availability-content">
+        <span class="section-label">INFORMACIÓN IMPORTANTE</span>
+
+        <h2>Consulta la disponibilidad por sucursal</h2>
+
+        <p>
+          La prestación de cada servicio, los horarios, las especialidades
+          y la disponibilidad de productos deben confirmarse directamente
+          con cada sucursal.
+        </p>
+
+        <a href="/sucursales" class="availability-link">
+          Consultar sucursales
+          <ArrowRight size={18} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="services-cta">
+    <div class="container cta-content">
+      <div class="cta-icon">
+        <HeartPulse size={34} />
+      </div>
+
+      <span>GRUPO VETERINARIO DE ESPECIALIDADES DE PUEBLA</span>
+
+      <h2>
+        Excelencia médica,
+        <span>compromiso con la vida.</span>
+      </h2>
+
+      <p>
+        Encuentra tu sucursal y consulta la disponibilidad
+        de nuestros servicios.
+      </p>
+
+      <a href="/sucursales" class="cta-button">
+        Encuentra tu sucursal
+        <ArrowRight size={19} />
+      </a>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .services-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0 75px;
+    color: white;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(107, 155, 203, .24), transparent 32%),
+      linear-gradient(115deg, var(--color-primary-dark), var(--color-primary));
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow,
+  .section-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .eyebrow {
+    color: #b8d5f2;
+    margin-bottom: 22px;
+  }
+
+  .hero-content h1 {
+    max-width: 850px;
+    font-size: clamp(38px, 6vw, 64px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+
+  .hero-content h1 span {
+    display: block;
+    color: #b8d5f2;
+  }
+
+  .hero-content > p {
+    max-width: 650px;
+    color: rgba(255,255,255,.82);
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    padding: 15px 24px;
+    border-radius: 8px;
+    color: var(--color-primary-dark);
+    background: white;
+    font-weight: 800;
+    transition: .2s ease;
+  }
+
+  .hero-button:hover {
+    transform: translateY(-3px);
+    background: var(--color-primary-light);
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 70px;
+    margin-top: 75px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255,255,255,.2);
+  }
+
+  .hero-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .hero-stats strong {
+    font-size: 30px;
+    color: #b8d5f2;
+  }
+
+  .hero-stats span {
+    font-size: 12px;
+    color: rgba(255,255,255,.75);
+  }
+
+  .intro-section {
+    padding: 75px 0;
+    background: white;
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+  }
+
+  .section-label {
+    color: var(--color-secondary);
+    margin-bottom: 15px;
+  }
+
+  .intro-grid h2 {
+    color: var(--color-primary-dark);
+    font-size: clamp(29px, 4vw, 40px);
+    line-height: 1.25;
+  }
+
+  .intro-grid h2 span {
+    color: var(--color-secondary);
+  }
+
+  .intro-grid > p {
+    color: var(--color-text-muted);
+    line-height: 1.9;
+  }
+
+  .catalog-section {
+    padding: 85px 0;
+    background: var(--color-background);
+  }
+
+  .catalog-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 40px;
+  }
+
+  .catalog-heading h2 {
+    color: var(--color-primary-dark);
+    font-size: clamp(30px, 4vw, 40px);
+    margin-bottom: 12px;
+  }
+
+  .catalog-heading p {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  .catalog-count {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    border-radius: 30px;
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: white;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(23, 44, 112, .08);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+  }
+
+  .service-number {
+    color: var(--color-accent);
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .service-icon {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    color: var(--color-secondary);
+    background: var(--color-primary-light);
+  }
+
+  .service-card h3 {
+    color: var(--color-primary-dark);
+    font-size: 19px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  .service-description {
+    color: var(--color-text-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+  }
+
+  .service-details {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .details-label {
+    display: block;
+    color: var(--color-secondary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+  }
+
+  .service-details ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .service-details li {
+    position: relative;
+    padding-left: 17px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .service-details li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  .availability-section {
+    padding: 75px 0;
+    background: white;
+  }
+
+  .availability-grid {
+    display: grid;
+    grid-template-columns: 75px 1fr;
+    gap: 30px;
+    align-items: start;
+    max-width: 950px;
+  }
+
+  .availability-icon {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 17px;
+    background: var(--color-primary-light);
+    color: var(--color-secondary);
+  }
+
+  .availability-content h2 {
+    color: var(--color-primary-dark);
+    font-size: 27px;
+    margin-bottom: 14px;
+  }
+
+  .availability-content p {
+    color: var(--color-text-muted);
+    line-height: 1.8;
+  }
+
+  .availability-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    color: var(--color-primary);
+    font-weight: 800;
+  }
+
+  .services-cta {
+    padding: 85px 0;
+    color: white;
+    background: var(--color-primary-dark);
+    text-align: center;
+  }
+
+  .cta-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 25px;
+    border-radius: 18px;
+    color: #b8d5f2;
+    background: rgba(255,255,255,.1);
+  }
+
+  .cta-content > span {
+    color: #b8d5f2;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  .cta-content h2 {
+    max-width: 700px;
+    margin: 22px auto;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.25;
+  }
+
+  .cta-content h2 span {
+    display: block;
+    color: #b8d5f2;
+  }
+
+  .cta-content p {
+    color: rgba(255,255,255,.8);
+    line-height: 1.8;
+  }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    background: white;
+    color: var(--color-primary-dark);
+    font-weight: 800;
+    transition: .2s ease;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-3px);
+    background: var(--color-primary-light);
+  }
+
+  @media (max-width: 1000px) {
+    .services-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 700px) {
+    .services-hero {
+      padding: 75px 0 55px;
+    }
+
+    .hero-content h1 {
+      letter-spacing: -1px;
+    }
+
+    .hero-stats {
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .intro-grid {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+
+    .catalog-heading {
+      align-items: start;
+      flex-direction: column;
+    }
+
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .availability-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+</style>

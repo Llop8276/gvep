@@ -1,0 +1,307 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+
+import {
+  MapPin,
+  Phone,
+  ArrowLeft,
+  ExternalLink
+} from 'lucide-astro';
+
+import {
+  branches,
+  type Branch
+} from '../../data/branches';
+
+export function getStaticPaths() {
+  return branches.map((branch) => ({
+    params: {
+      slug: branch.slug
+    },
+    props: {
+      branch
+    }
+  }));
+}
+
+interface Props {
+  branch: Branch;
+}
+
+const { branch } = Astro.props as Props;
+
+const mapsUrl =
+  `https://www.google.com/maps/search/?api=1&query=${
+    encodeURIComponent(branch.address)
+  }`;
+---
+
+<MainLayout
+  title={`${branch.name} | GVEP`}
+  description={`${branch.description}. Consulta dirección y teléfonos de contacto.`}
+>
+
+  <section class="branch-page">
+
+    <div class="container">
+
+      <a href="/sucursales" class="back-link">
+        <ArrowLeft size={18} />
+        Volver a sucursales
+      </a>
+
+      <div class="branch-layout">
+
+        <div class="branch-main">
+
+          <span class="eyebrow">
+            SUCURSAL GVEP
+          </span>
+
+          <h1>{branch.name}</h1>
+
+          <p class="branch-description">
+            {branch.description}
+          </p>
+
+          <div class="branch-contact">
+
+            <div class="contact-item">
+
+              <MapPin size={23} />
+
+              <div>
+                <strong>Dirección</strong>
+                <p>{branch.address}</p>
+              </div>
+
+            </div>
+
+            <div class="contact-item">
+
+              <Phone size={23} />
+
+              <div>
+                <strong>Teléfonos</strong>
+
+                {branch.phone.map((phone) => (
+                  <a href={`tel:${phone.replace(/\D/g, '')}`}>
+                    {phone}
+                  </a>
+                ))}
+
+              </div>
+
+            </div>
+
+            <div class="contact-item">
+
+              <Phone size={23} />
+
+              <div>
+                <strong>Emergencias</strong>
+
+                <a href={`tel:${branch.emergency.replace(/\D/g, '')}`}>
+                  {branch.emergency}
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <a
+            href={mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="maps-button"
+          >
+            Ver ubicación en Google Maps
+            <ExternalLink size={18} />
+          </a>
+
+        </div>
+
+        <div class="branch-visual">
+
+          {branch.logo ? (
+            <img
+              src={branch.logo}
+              alt={`Logotipo de ${branch.name}`}
+            />
+          ) : (
+            <div class="branch-placeholder">
+              <span>GVEP</span>
+              <h2>{branch.name}</h2>
+              <p>{branch.description}</p>
+            </div>
+          )}
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</MainLayout>
+
+<style>
+  .branch-page {
+    padding: 65px 0 110px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 50px;
+  }
+
+  .branch-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 65px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    color: var(--color-secondary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .branch-main h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--color-primary-dark);
+    margin: 15px 0;
+    line-height: 1.2;
+  }
+
+  .branch-description {
+    font-size: 17px;
+    color: var(--color-text-muted);
+    margin-bottom: 40px;
+  }
+
+  .branch-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-bottom: 40px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .contact-item > svg {
+    color: var(--color-secondary);
+    flex-shrink: 0;
+  }
+
+  .contact-item div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .contact-item strong {
+    font-size: 14px;
+    color: var(--color-primary-dark);
+  }
+
+  .contact-item p,
+  .contact-item a {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  .contact-item a:hover {
+    color: var(--color-primary);
+  }
+
+  .maps-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 22px;
+    background: var(--color-primary);
+    color: white;
+    border-radius: var(--radius-full);
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.2s;
+  }
+
+  .maps-button:hover {
+    background: var(--color-primary-dark);
+  }
+
+  .branch-visual {
+    min-height: 380px;
+    padding: 45px;
+    background: var(--color-primary-light);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .branch-visual img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+  }
+
+  .branch-placeholder {
+    text-align: center;
+    color: var(--color-primary);
+  }
+
+  .branch-placeholder span {
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: 800;
+  }
+
+  .branch-placeholder h2 {
+    font-size: 30px;
+    margin: 15px 0;
+  }
+
+  .branch-placeholder p {
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 850px) {
+    .branch-layout {
+      grid-template-columns: 1fr;
+      gap: 45px;
+    }
+
+    .branch-visual {
+      min-height: 280px;
+    }
+  }
+
+  @media (max-width: 550px) {
+    .branch-page {
+      padding: 45px 0 75px;
+    }
+
+    .branch-visual {
+      padding: 25px;
+    }
+  }
+</style>

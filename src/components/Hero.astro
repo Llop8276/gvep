@@ -1,0 +1,312 @@
+---
+import { ArrowRight, HeartPulse, ShieldCheck, MapPin } from 'lucide-astro';
+---
+
+<section class="hero">
+  <div class="container hero-container">
+
+    <div class="hero-content">
+      <span class="hero-tag">
+        <HeartPulse size={16} />
+        Grupo Veterinario de Especialidades de Puebla
+      </span>
+
+      <h1>
+        Cuidamos su vida,
+        <span>protegemos su bienestar.</span>
+      </h1>
+
+      <p>
+        Atención médica veterinaria integral y especializada,
+        con profesionalismo, tecnología y calidez humana.
+      </p>
+
+      <div class="hero-actions">
+        <a href="/sucursales" class="btn-primary">
+          Encuentra tu sucursal
+          <ArrowRight size={18} />
+        </a>
+
+        <a href="/servicios" class="btn-secondary">
+          Conoce nuestros servicios
+        </a>
+      </div>
+
+      <div class="hero-trust">
+        <div>
+          <ShieldCheck size={19} />
+          <span>Atención profesional</span>
+        </div>
+
+        <div>
+          <HeartPulse size={19} />
+          <span>Compromiso con la vida</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-image">
+        <img
+          src="/images/hero/veterinary-team.webp"
+          alt="Atención médica veterinaria"
+        />
+      
+        <div class="image-overlay">
+          <span>GVEP</span>
+          <h2>Excelencia médica,<br />compromiso con la vida.</h2>
+        </div>
+      </div>
+
+      <div class="hero-floating-card">
+        <div class="floating-icon">
+          <MapPin size={23} />
+        </div>
+
+        <div>
+          <strong>5 sucursales</strong>
+          <span>Una misma filosofía institucional</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: 85px 0 110px;
+    background: linear-gradient(135deg, #F8FAFC 0%, #EAF2FA 100%);
+    overflow: hidden;
+  }
+
+  .hero-container {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 65px;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: var(--radius-full);
+    background: white;
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 5vw, 4.4rem);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    color: var(--color-primary-dark);
+    font-weight: 800;
+    margin-bottom: 25px;
+  }
+
+  .hero h1 span {
+    color: var(--color-secondary);
+  }
+
+  .hero-content > p {
+    font-size: 16px;
+    color: var(--color-text-muted);
+    max-width: 510px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 22px;
+    border-radius: var(--radius-full);
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.25s;
+  }
+
+  .btn-primary {
+    background: var(--color-primary);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-3px);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--color-border);
+    background: white;
+    color: var(--color-primary);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-primary);
+  }
+
+  .hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 38px;
+  }
+
+  .hero-trust div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .hero-visual {
+    position: relative;
+    padding: 15px;
+  }
+
+    .hero-image {
+    min-height: 470px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 30px;
+  }
+
+  .hero-image img {
+    width: 100%;
+    height: 470px;
+    object-fit: cover;
+  }
+
+  .image-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 35px;
+    color: white;
+    background: linear-gradient(
+      transparent 35%,
+      rgba(10, 30, 55, 0.85)
+    );
+  }
+
+  .image-overlay {
+    padding: 40px;
+    color: white;
+    width: 100%;
+    background: linear-gradient(transparent, rgba(10, 30, 55, 0.85));
+  }
+
+  .image-overlay span {
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: 800;
+  }
+
+  .image-overlay h2 {
+    font-size: 27px;
+    line-height: 1.3;
+    margin-top: 10px;
+  }
+
+  .hero-floating-card {
+    position: absolute;
+    bottom: 45px;
+    left: -30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 19px 23px;
+    border-radius: 18px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .floating-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+  }
+
+  .hero-floating-card div:last-child {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-floating-card strong {
+    font-size: 15px;
+    color: var(--color-primary-dark);
+  }
+
+  .hero-floating-card span {
+    font-size: 11px;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 850px) {
+    .hero-container {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+
+    .hero-content {
+      text-align: center;
+    }
+
+    .hero-content > p {
+      margin-inline: auto;
+    }
+
+    .hero-actions,
+    .hero-trust {
+      justify-content: center;
+    }
+
+    .hero-floating-card {
+      left: 0;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .hero {
+      padding: 55px 0 75px;
+    }
+
+    .hero-image-placeholder {
+      min-height: 350px;
+    }
+
+    .hero-floating-card {
+      left: 0;
+      bottom: 25px;
+      padding: 13px;
+    }
+
+    .hero-floating-card span {
+      max-width: 175px;
+    }
+  }
+</style>

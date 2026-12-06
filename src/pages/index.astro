@@ -1,11 +1,670 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import MainLayout from '../layouts/MainLayout.astro';
+import Hero from '../components/Hero.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import { branches } from '../data/branches';
+
+import {
+  Stethoscope,
+  Activity,
+  Microscope,
+  Syringe,
+  Scissors,
+  HeartPulse,
+  ArrowRight,
+  MapPin
+} from 'lucide-astro';
+
+const services = [
+  {
+    name: 'Medicina general',
+    description: 'Consultas, diagnóstico, tratamientos y seguimiento médico.',
+    icon: Stethoscope
+  },
+  {
+    name: 'Cirugía veterinaria',
+    description: 'Procedimientos quirúrgicos y atención especializada.',
+    icon: Activity
+  },
+  {
+    name: 'Diagnóstico clínico',
+    description: 'Laboratorio, radiografías y estudios de imagen.',
+    icon: Microscope
+  },
+  {
+    name: 'Medicina preventiva',
+    description: 'Vacunación, desparasitación y prevención.',
+    icon: Syringe
+  },
+  {
+    name: 'Estética veterinaria',
+    description: 'Baño, corte y cuidado de perros y gatos.',
+    icon: Scissors
+  },
+  {
+    name: 'Especialidades',
+    description: 'Atención médica veterinaria especializada.',
+    icon: HeartPulse
+  }
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<MainLayout
+  title="GVEP | Grupo Veterinario de Especialidades de Puebla"
+  description="Conoce GVEP, sus servicios veterinarios y sus cinco sucursales en Puebla."
+>
+
+  <Hero />
+
+  <!-- NOSOTROS -->
+  <section class="section about">
+    <div class="container about-grid">
+
+      <div class="about-content">
+
+        <span class="section-label">
+          CONÓCENOS
+        </span>
+
+        <h2 class="section-title">
+          Una red veterinaria,
+          <span>un compromiso con la vida.</span>
+        </h2>
+
+        <p>
+          Somos el Grupo Veterinario de Especialidades de Puebla.
+          Integramos cinco sucursales bajo una misma filosofía
+          institucional, ofreciendo atención médica veterinaria
+          integral y especializada.
+        </p>
+
+        <p>
+          Trabajamos con ética, responsabilidad, profesionalismo
+          y calidez humana para cuidar la salud y el bienestar
+          de los animales de compañía.
+        </p>
+
+        <a href="/nosotros" class="text-link">
+          Conoce nuestra filosofía
+          <ArrowRight size={18} />
+        </a>
+
+      </div>
+
+      <div class="about-card">
+
+        <HeartPulse size={48} />
+
+        <h3>Excelencia médica</h3>
+
+        <p>
+          Comprometidos con la salud, el bienestar y la calidad
+          de vida de cada paciente.
+        </p>
+
+        <div class="about-card-bottom">
+          <strong>GVEP</strong>
+          <span>Una misma filosofía institucional</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SERVICIOS -->
+  <section class="section services">
+    <div class="container">
+
+      <div class="section-heading">
+
+        <span class="section-label">
+          NUESTROS SERVICIOS
+        </span>
+
+        <h2 class="section-title">
+          Atención integral para su bienestar
+        </h2>
+
+        <p class="section-description">
+          Contamos con diferentes áreas de atención médica,
+          prevención y bienestar veterinario.
+        </p>
+
+      </div>
+
+      <div class="services-grid">
+
+        {services.map((service) => {
+          const Icon = service.icon;
+
+          return (
+            <article class="service-card">
+
+              <div class="service-icon">
+                <Icon size={27} />
+              </div>
+
+              <h3>{service.name}</h3>
+
+              <p>{service.description}</p>
+
+              <a
+                href="/servicios"
+                aria-label={`Conocer ${service.name}`}
+              >
+                <ArrowRight size={19} />
+              </a>
+
+            </article>
+          );
+        })}
+
+      </div>
+
+      <div class="services-action">
+        <a href="/servicios" class="btn-outline">
+          Explorar todos los servicios
+          <ArrowRight size={18} />
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SUCURSALES -->
+  <section class="section branches">
+    <div class="container">
+
+      <div class="section-heading">
+
+        <span class="section-label">
+          NUESTRA RED
+        </span>
+
+        <h2 class="section-title">
+          Encuentra tu sucursal
+        </h2>
+
+        <p class="section-description">
+          Cinco identidades de servicio, una misma filosofía
+          de atención veterinaria.
+        </p>
+
+      </div>
+
+      <div class="branches-grid">
+
+        {branches.map((branch) => (
+
+          <a
+            href={`/sucursales/${branch.slug}`}
+            class="branch-card"
+          >
+
+            <div class="branch-card-top">
+
+              <div class="branch-logo-placeholder">
+
+                {branch.logo ? (
+                  <img
+                    src={branch.logo}
+                    alt={`Logotipo de ${branch.name}`}
+                    loading="lazy"
+                  />
+                ) : (
+                  <div class="branch-text-logo">
+                    <span>GVEP</span>
+                    <strong>{branch.name}</strong>
+                  </div>
+                )}
+
+              </div>
+
+              <span class="branch-arrow">
+                <ArrowRight size={20} />
+              </span>
+
+            </div>
+
+            <div class="branch-info">
+
+              <span class="branch-label">
+                SUCURSAL GVEP
+              </span>
+
+              <h3>{branch.name}</h3>
+
+              <p>{branch.description}</p>
+
+              <span class="branch-link">
+                Conocer sucursal
+                <ArrowRight size={16} />
+              </span>
+
+            </div>
+
+          </a>
+
+        ))}
+
+      </div>
+
+      <div class="branches-action">
+        <a href="/sucursales" class="btn-outline">
+          Ver todas las sucursales
+          <MapPin size={18} />
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- LLAMADA A LA ACCIÓN -->
+  <section class="final-cta">
+    <div class="container cta-content">
+
+      <span>
+        GVEP · GRUPO VETERINARIO
+      </span>
+
+      <h2>
+        Su bienestar es nuestra prioridad.
+      </h2>
+
+      <p>
+        Encuentra la sucursal más cercana y conoce nuestros servicios.
+      </p>
+
+      <a href="/sucursales" class="cta-button">
+        Encuentra tu sucursal
+        <ArrowRight size={18} />
+      </a>
+
+    </div>
+  </section>
+
+</MainLayout>
+
+
+<style>
+
+  /* GENERAL */
+
+  .section-label {
+    display: inline-block;
+    color: var(--color-secondary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+  }
+
+  .section-title span {
+    color: var(--color-secondary);
+  }
+
+
+  /* ABOUT */
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 90px;
+    align-items: center;
+  }
+
+  .about-content p {
+    color: var(--color-text-muted);
+    margin-top: 20px;
+    line-height: 1.9;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .text-link:hover {
+    color: var(--color-secondary);
+  }
+
+  .about-card {
+    padding: 45px;
+    background: var(--color-primary);
+    color: white;
+    border-radius: var(--radius-lg);
+  }
+
+  .about-card > svg {
+    color: #A9C8E8;
+    margin-bottom: 25px;
+  }
+
+  .about-card h3 {
+    font-size: 25px;
+    margin-bottom: 12px;
+  }
+
+  .about-card p {
+    color: #D1DCE8;
+    line-height: 1.8;
+  }
+
+  .about-card-bottom {
+    border-top: 1px solid #FFFFFF30;
+    margin-top: 35px;
+    padding-top: 22px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-card-bottom strong {
+    font-size: 22px;
+  }
+
+  .about-card-bottom span {
+    color: #B8C7D8;
+    font-size: 12px;
+  }
+
+
+  /* SERVICES */
+
+  .services {
+    background: white;
+  }
+
+  .section-heading {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 50px;
+  }
+
+  .section-description {
+    margin: 15px auto 0;
+    line-height: 1.8;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .service-card {
+    position: relative;
+    padding: 30px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: 0.25s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-secondary);
+  }
+
+  .service-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    margin-bottom: 22px;
+  }
+
+  .service-card h3 {
+    color: var(--color-primary-dark);
+    font-size: 17px;
+    margin-bottom: 10px;
+  }
+
+  .service-card p {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .service-card > a {
+    display: inline-flex;
+    margin-top: 20px;
+    color: var(--color-secondary);
+  }
+
+
+  /* BUTTONS */
+
+  .services-action,
+  .branches-action {
+    display: flex;
+    justify-content: center;
+    margin-top: 45px;
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 23px;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-full);
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.25s;
+  }
+
+  .btn-outline:hover {
+    background: var(--color-primary);
+    color: white;
+  }
+
+
+  /* BRANCHES */
+
+  .branches {
+    background: var(--color-background);
+  }
+
+  .branches-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .branch-card {
+    display: block;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: 0.25s;
+  }
+
+  .branch-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .branch-card-top {
+    height: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px;
+    background: var(--color-primary-light);
+  }
+
+  .branch-logo-placeholder {
+    width: 110px;
+    height: 95px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 14px;
+    padding: 10px;
+  }
+
+  .branch-logo-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .branch-text-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: var(--color-primary);
+    gap: 5px;
+  }
+
+  .branch-text-logo span {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .branch-text-logo strong {
+    font-size: 13px;
+  }
+
+  .branch-arrow {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: white;
+    color: var(--color-primary);
+    transition: 0.25s;
+  }
+
+  .branch-card:hover .branch-arrow {
+    background: var(--color-primary);
+    color: white;
+  }
+
+  .branch-info {
+    padding: 25px;
+  }
+
+  .branch-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--color-secondary);
+  }
+
+  .branch-info h3 {
+    font-size: 20px;
+    color: var(--color-primary-dark);
+    margin: 8px 0;
+  }
+
+  .branch-info p {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  .branch-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+
+  /* CTA */
+
+  .final-cta {
+    padding: 85px 0;
+    background: var(--color-primary-dark);
+    color: white;
+    text-align: center;
+  }
+
+  .cta-content > span {
+    color: #A9C8E8;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .cta-content h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin: 20px 0;
+  }
+
+  .cta-content p {
+    color: #C5D1DE;
+    margin-bottom: 30px;
+  }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    color: var(--color-primary);
+    padding: 15px 25px;
+    border-radius: var(--radius-full);
+    font-size: 13px;
+    font-weight: 800;
+    transition: 0.25s;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+
+  /* RESPONSIVE */
+
+  @media (max-width: 850px) {
+
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .services-grid,
+    .branches-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+  }
+
+  @media (max-width: 550px) {
+
+    .services-grid,
+    .branches-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-card {
+      padding: 30px;
+    }
+
+  }
+
+</style>

@@ -1,0 +1,764 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { branches } from '../data/branches';
+
+import {
+  MapPin,
+  Phone,
+  ArrowRight,
+  Building2,
+  AlertCircle,
+  ExternalLink,
+  Headset,
+  ShieldCheck
+} from 'lucide-astro';
+
+const emergencyNumber = '555 989 3977';
+
+const formatPhone = (phone: string) => {
+  return phone.replace(/\D/g, '');
+};
+
+const getMapsUrl = (address: string) => {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+};
+---
+
+<MainLayout
+  title="Contacto | GVEP - Grupo Veterinario de Especialidades de Puebla"
+  description="Encuentra los teléfonos y direcciones de las cinco sucursales del Grupo Veterinario de Especialidades de Puebla."
+>
+  <!-- HERO -->
+  <section class="contact-hero">
+    <div class="container hero-content">
+      <span class="eyebrow">ESTAMOS PARA AYUDARTE</span>
+
+      <h1>
+        Estamos cerca de ti,
+        <span>cuidando lo que más quieres.</span>
+      </h1>
+
+      <p>
+        Encuentra la sucursal GVEP más cercana y consulta
+        sus medios de contacto para recibir información
+        sobre nuestros servicios.
+      </p>
+
+      <a href="#sucursales" class="hero-button">
+        Encuentra tu sucursal
+        <ArrowRight size={19} />
+      </a>
+    </div>
+  </section>
+
+  <!-- INTRODUCCIÓN -->
+  <section class="contact-intro">
+    <div class="container intro-content">
+      <div class="intro-icon">
+        <Headset size={34} />
+      </div>
+
+      <div>
+        <span class="section-label">CONTACTO GVEP</span>
+
+        <h2>¿Cómo podemos ayudarte?</h2>
+
+        <p>
+          Nuestro grupo cuenta con cinco sucursales en Puebla y su región.
+          Consulta la información de cada una para comunicarte directamente
+          y conocer la disponibilidad de atención.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMERGENCIAS -->
+  <section class="emergency-section">
+    <div class="container">
+      <div class="emergency-card">
+        <div class="emergency-icon">
+          <AlertCircle size={32} />
+        </div>
+
+        <div class="emergency-content">
+          <span>CONTACTO DE EMERGENCIAS</span>
+
+          <h2>¿Tu mascota necesita atención de emergencia?</h2>
+
+          <p>
+            Comunícate al número de emergencias del grupo
+            para recibir orientación sobre la atención disponible.
+          </p>
+        </div>
+
+        <a
+          href={`tel:${formatPhone(emergencyNumber)}`}
+          class="emergency-button"
+        >
+          <Phone size={18} />
+          {emergencyNumber}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUCURSALES -->
+  <section class="branches-section" id="sucursales">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-label">NUESTRA RED</span>
+
+        <h2>Encuentra tu sucursal</h2>
+
+        <p>
+          Consulta las direcciones y teléfonos de nuestras cinco
+          sucursales para comunicarte directamente con ellas.
+        </p>
+      </div>
+
+      <div class="branches-grid">
+        {branches.map((branch, index) => (
+          <article class="branch-card">
+            <div class="branch-card-header">
+              <span class="branch-number">
+                SUCURSAL 0{index + 1}
+              </span>
+
+              <div class="branch-icon">
+                <Building2 size={25} />
+              </div>
+            </div>
+
+            <div class="branch-information">
+              <h3>{branch.name}</h3>
+
+              <p class="branch-description">
+                {branch.description}
+              </p>
+
+              <div class="contact-detail">
+                <MapPin size={19} />
+
+                <p>{branch.address}</p>
+              </div>
+
+              <div class="branch-phones">
+                <span class="detail-label">TELÉFONOS</span>
+
+                {branch.phone.map((phone) => (
+                  <a
+                    href={`tel:${formatPhone(phone)}`}
+                    class="phone-link"
+                  >
+                    <Phone size={16} />
+                    {phone}
+                  </a>
+                ))}
+              </div>
+
+              <div class="branch-actions">
+                <a
+                  href={getMapsUrl(branch.address)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="map-button"
+                >
+                  Cómo llegar
+                  <ExternalLink size={16} />
+                </a>
+
+                <a
+                  href={`/sucursales/${branch.slug}`}
+                  class="branch-link"
+                  aria-label={`Conocer ${branch.name}`}
+                >
+                  <ArrowRight size={19} />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- INFORMACIÓN ADICIONAL -->
+  <section class="information-section">
+    <div class="container information-grid">
+      <div class="information-content">
+        <span class="section-label">INFORMACIÓN IMPORTANTE</span>
+
+        <h2>Antes de visitar una sucursal</h2>
+
+        <p>
+          Te recomendamos comunicarte directamente con la sucursal
+          correspondiente para confirmar horarios, disponibilidad
+          de servicios y cualquier información que necesites.
+        </p>
+
+        <a href="/servicios" class="information-link">
+          Conoce nuestros servicios
+          <ArrowRight size={18} />
+        </a>
+      </div>
+
+      <div class="information-card">
+        <div class="information-card-icon">
+          <ShieldCheck size={30} />
+        </div>
+
+        <h3>Una misma filosofía</h3>
+
+        <p>
+          Todas nuestras sucursales forman parte del Grupo Veterinario
+          de Especialidades de Puebla y comparten el compromiso con
+          la salud y el bienestar animal.
+        </p>
+
+        <a href="/nosotros">
+          Conoce GVEP
+          <ArrowRight size={17} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="contact-cta">
+    <div class="container cta-content">
+      <span>GVEP · GRUPO VETERINARIO</span>
+
+      <h2>
+        Excelencia médica,
+        <span>compromiso con la vida.</span>
+      </h2>
+
+      <p>
+        Cinco sucursales, una misma filosofía de atención veterinaria.
+      </p>
+
+      <a href="/sucursales" class="cta-button">
+        Explorar sucursales
+        <ArrowRight size={19} />
+      </a>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .contact-hero {
+    padding: 100px 0;
+    color: white;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(107,155,203,.24), transparent 32%),
+      linear-gradient(115deg, var(--color-primary-dark), var(--color-primary));
+  }
+
+  .hero-content {
+    max-width: 1200px;
+  }
+
+  .eyebrow,
+  .section-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .eyebrow {
+    color: #b8d5f2;
+    margin-bottom: 22px;
+  }
+
+  .hero-content h1 {
+    max-width: 850px;
+    font-size: clamp(38px, 6vw, 64px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+
+  .hero-content h1 span {
+    display: block;
+    color: #b8d5f2;
+  }
+
+  .hero-content p {
+    max-width: 620px;
+    color: rgba(255,255,255,.82);
+    line-height: 1.9;
+  }
+
+  .hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    padding: 15px 24px;
+    border-radius: 8px;
+    background: white;
+    color: var(--color-primary-dark);
+    font-weight: 800;
+    transition: .2s ease;
+  }
+
+  .hero-button:hover {
+    transform: translateY(-3px);
+    background: var(--color-primary-light);
+  }
+
+  .contact-intro {
+    padding: 65px 0;
+    background: white;
+  }
+
+  .intro-content {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    max-width: 900px;
+  }
+
+  .intro-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    border-radius: 18px;
+    color: var(--color-secondary);
+    background: var(--color-primary-light);
+  }
+
+  .section-label {
+    color: var(--color-secondary);
+    margin-bottom: 12px;
+  }
+
+  .intro-content h2 {
+    color: var(--color-primary-dark);
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .intro-content p {
+    color: var(--color-text-muted);
+    line-height: 1.8;
+  }
+
+  .emergency-section {
+    padding: 20px 0 75px;
+    background: white;
+  }
+
+  .emergency-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 35px;
+    border: 1px solid #F1C8C5;
+    border-radius: 17px;
+    background: #FFF8F7;
+  }
+
+  .emergency-icon {
+    flex-shrink: 0;
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #B42318;
+    background: #FDE9E7;
+    border-radius: 15px;
+  }
+
+  .emergency-content {
+    flex: 1;
+  }
+
+  .emergency-content > span {
+    color: #B42318;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  .emergency-content h2 {
+    color: var(--color-primary-dark);
+    font-size: 22px;
+    margin: 9px 0;
+  }
+
+  .emergency-content p {
+    color: var(--color-text-muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .emergency-button {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: white;
+    background: #B42318;
+    font-weight: 800;
+    transition: .2s ease;
+  }
+
+  .emergency-button:hover {
+    background: #8E1C13;
+    transform: translateY(-2px);
+  }
+
+  .branches-section {
+    padding: 85px 0;
+    background: var(--color-background);
+  }
+
+  .section-heading {
+    max-width: 700px;
+    text-align: center;
+    margin: 0 auto 50px;
+  }
+
+  .section-heading h2 {
+    color: var(--color-primary-dark);
+    font-size: clamp(30px, 4vw, 42px);
+    margin-bottom: 15px;
+  }
+
+  .section-heading p {
+    color: var(--color-text-muted);
+    line-height: 1.8;
+  }
+
+  .branches-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .branch-card {
+    padding: 30px;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: white;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+
+  .branch-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(23,44,112,.07);
+  }
+
+  .branch-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+
+  .branch-number {
+    color: var(--color-accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  .branch-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    color: var(--color-secondary);
+    background: var(--color-primary-light);
+    border-radius: 13px;
+  }
+
+  .branch-information h3 {
+    color: var(--color-primary-dark);
+    font-size: 23px;
+    margin-bottom: 7px;
+  }
+
+  .branch-description {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .contact-detail svg {
+    flex-shrink: 0;
+    color: var(--color-secondary);
+    margin-top: 3px;
+  }
+
+  .contact-detail p {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .branch-phones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 17px 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .detail-label {
+    color: var(--color-secondary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  .phone-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    color: var(--color-primary-dark);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .phone-link svg {
+    color: var(--color-secondary);
+  }
+
+  .phone-link:hover {
+    color: var(--color-secondary);
+  }
+
+  .branch-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .map-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--color-secondary);
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .branch-link {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: var(--color-primary);
+    border-radius: 10px;
+    transition: .2s ease;
+  }
+
+  .branch-link:hover {
+    background: var(--color-secondary);
+  }
+
+  .information-section {
+    padding: 85px 0;
+    background: white;
+  }
+
+  .information-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 70px;
+  }
+
+  .information-content h2 {
+    color: var(--color-primary-dark);
+    font-size: 32px;
+    margin-bottom: 18px;
+  }
+
+  .information-content p {
+    color: var(--color-text-muted);
+    line-height: 1.9;
+  }
+
+  .information-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+    color: var(--color-primary);
+    font-weight: 800;
+  }
+
+  .information-card {
+    padding: 35px;
+    border: 1px solid var(--color-border);
+    border-radius: 17px;
+    background: var(--color-primary-light);
+  }
+
+  .information-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    color: var(--color-secondary);
+    background: white;
+    margin-bottom: 22px;
+  }
+
+  .information-card h3 {
+    color: var(--color-primary-dark);
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .information-card p {
+    color: var(--color-text-muted);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .information-card > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .contact-cta {
+    padding: 85px 0;
+    text-align: center;
+    color: white;
+    background: var(--color-primary-dark);
+  }
+
+  .cta-content > span {
+    color: #b8d5f2;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  .cta-content h2 {
+    max-width: 700px;
+    margin: 22px auto;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.25;
+  }
+
+  .cta-content h2 span {
+    display: block;
+    color: #b8d5f2;
+  }
+
+  .cta-content p {
+    color: rgba(255,255,255,.8);
+    line-height: 1.8;
+  }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    color: var(--color-primary-dark);
+    background: white;
+    font-weight: 800;
+    transition: .2s ease;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-3px);
+    background: var(--color-primary-light);
+  }
+
+  @media (max-width: 900px) {
+    .information-grid {
+      gap: 35px;
+    }
+
+    .emergency-card {
+      flex-wrap: wrap;
+    }
+
+    .emergency-button {
+      margin-left: 90px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .contact-hero {
+      padding: 75px 0;
+    }
+
+    .hero-content h1 {
+      letter-spacing: -1px;
+    }
+
+    .intro-content {
+      align-items: flex-start;
+    }
+
+    .emergency-card {
+      padding: 25px;
+      gap: 18px;
+    }
+
+    .emergency-content {
+      flex-basis: 100%;
+    }
+
+    .emergency-button {
+      margin-left: 0;
+    }
+
+    .branches-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .information-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 450px) {
+    .intro-content {
+      flex-direction: column;
+    }
+
+    .emergency-button {
+      width: 100%;
+    }
+  }
+</style>

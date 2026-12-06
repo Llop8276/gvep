@@ -1,0 +1,814 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import {
+  Heart,
+  ShieldCheck,
+  Award,
+  Users,
+  Handshake,
+  GraduationCap,
+  Lightbulb,
+  Stethoscope,
+  HeartHandshake,
+  ArrowRight,
+  Building2,
+  HeartPulse
+} from 'lucide-astro';
+
+const values = [
+  {
+    number: '01',
+    title: 'Amor y respeto por la vida',
+    description:
+      'Reconocemos el valor de cada animal y promovemos su bienestar, dignidad y cuidado responsable.',
+    icon: Heart
+  },
+  {
+    number: '02',
+    title: 'Ética profesional',
+    description:
+      'Actuamos con honestidad, integridad y responsabilidad en cada decisión médica y administrativa.',
+    icon: ShieldCheck
+  },
+  {
+    number: '03',
+    title: 'Excelencia y calidad',
+    description:
+      'Buscamos superar las expectativas mediante servicios médicos seguros, eficientes y de alto nivel.',
+    icon: Award
+  },
+  {
+    number: '04',
+    title: 'Trabajo en equipo',
+    description:
+      'Fomentamos la colaboración, el respeto y la comunicación entre todos los integrantes del grupo.',
+    icon: Users
+  },
+  {
+    number: '05',
+    title: 'Compromiso y responsabilidad',
+    description:
+      'Asumimos nuestras obligaciones con disciplina, puntualidad y dedicación hacia pacientes, clientes y compañeros.',
+    icon: Handshake
+  },
+  {
+    number: '06',
+    title: 'Desarrollo profesional',
+    description:
+      'Impulsamos la capacitación continua, el aprendizaje y el crecimiento personal y laboral de nuestros colaboradores.',
+    icon: GraduationCap
+  },
+  {
+    number: '07',
+    title: 'Innovación y mejora continua',
+    description:
+      'Incorporamos conocimientos, tecnología y procesos que eleven la calidad de nuestros servicios.',
+    icon: Lightbulb
+  },
+  {
+    number: '08',
+    title: 'Empatía y servicio',
+    description:
+      'Atendemos a cada cliente y paciente con sensibilidad, comprensión, respeto y trato digno.',
+    icon: HeartHandshake
+  }
+];
+
+const branches = [
+  { name: 'Clevet', slug: 'clevet' },
+  { name: 'Animalopolis', slug: 'animalopolis' },
+  { name: 'Cara de Perro', slug: 'cara-de-perro' },
+  { name: 'SiMiVet', slug: 'simivet' },
+  { name: 'Clevet Gatos', slug: 'clevet-gatos' }
+];
+---
+
+<MainLayout
+  title="Nosotros | GVEP - Grupo Veterinario de Especialidades de Puebla"
+  description="Conoce al Grupo Veterinario de Especialidades de Puebla, nuestra filosofía institucional, misión, visión y valores."
+>
+  <!-- HERO -->
+  <section class="about-hero">
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <span class="eyebrow">CONÓCENOS</span>
+
+      <h1>
+        Excelencia médica,
+        <span>compromiso con la vida.</span>
+      </h1>
+
+      <p>
+        Somos el Grupo Veterinario de Especialidades de Puebla.
+        Una red de clínicas que comparte una misma filosofía:
+        cuidar la salud y el bienestar de los animales de compañía.
+      </p>
+
+      <a href="#quienes-somos" class="hero-link">
+        Descubre quiénes somos
+        <ArrowRight size={19} />
+      </a>
+    </div>
+
+    <div class="hero-decoration"></div>
+  </section>
+
+  <!-- QUIÉNES SOMOS -->
+  <section class="section who-section" id="quienes-somos">
+    <div class="container who-grid">
+      <div class="who-content">
+        <span class="section-label">GRUPO GVEP</span>
+
+        <h2 class="section-title">
+          Una misma filosofía,
+          <span>cinco identidades de servicio.</span>
+        </h2>
+
+        <p>
+          El Grupo Veterinario de Especialidades de Puebla integra
+          cinco sucursales que comparten una filosofía institucional
+          orientada a la atención médica veterinaria integral y
+          especializada.
+        </p>
+
+        <p>
+          Nuestro trabajo está guiado por el compromiso con la salud,
+          el bienestar y la calidad de vida de los animales de compañía,
+          así como por la confianza y tranquilidad de las familias
+          que nos confían su cuidado.
+        </p>
+
+        <a href="/sucursales" class="text-link">
+          Conoce nuestras sucursales
+          <ArrowRight size={18} />
+        </a>
+      </div>
+
+      <div class="who-card">
+        <div class="who-icon">
+          <Stethoscope size={38} />
+        </div>
+
+        <span class="card-label">NUESTRA IDENTIDAD</span>
+
+        <h3>GVEP</h3>
+
+        <p>
+          Grupo Veterinario de Especialidades de Puebla.
+        </p>
+
+        <div class="who-card-footer">
+          <Building2 size={20} />
+          <span>Una red, una filosofía institucional.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISIÓN Y VISIÓN -->
+  <section class="section philosophy-section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-label">NUESTRA FILOSOFÍA</span>
+        <h2 class="section-title">Lo que nos guía</h2>
+        <p class="section-description">
+          Nuestra identidad se construye a partir de un propósito
+          compartido y una visión orientada al futuro de la medicina
+          veterinaria.
+        </p>
+      </div>
+
+      <div class="philosophy-grid">
+        <article class="philosophy-card mission-card">
+          <div class="philosophy-icon">
+            <HeartPulse size={34} />
+          </div>
+
+          <span class="card-label">NUESTRO PROPÓSITO</span>
+          <h3>Misión</h3>
+
+          <p>
+            Brindar servicios médicos veterinarios integrales y
+            especializados de alta calidad, comprometidos con la salud,
+            el bienestar y la calidad de vida de los animales de compañía.
+          </p>
+
+          <p>
+            Trabajamos con ética, responsabilidad, profesionalismo y
+            calidez humana, apoyados en personal capacitado, tecnología
+            médica y una cultura de mejora continua, ofreciendo confianza,
+            seguridad y tranquilidad a las familias que depositan en
+            nosotros el cuidado de sus mascotas.
+          </p>
+        </article>
+
+        <article class="philosophy-card vision-card">
+          <div class="philosophy-icon">
+            <Award size={34} />
+          </div>
+
+          <span class="card-label">NUESTRO FUTURO</span>
+          <h3>Visión</h3>
+
+          <p>
+            Ser el grupo veterinario líder y referente en medicina
+            veterinaria integral y especializada en Puebla y la región,
+            reconocido por la excelencia de nuestros servicios, la
+            innovación tecnológica, la calidad humana y el compromiso
+            con el bienestar animal.
+          </p>
+
+          <p>
+            Consolidar una red de clínicas y hospitales veterinarios
+            modernos, eficientes y sustentables, impulsando el desarrollo
+            profesional de nuestros colaboradores y estableciendo nuevos
+            estándares de calidad, confianza y atención veterinaria.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALORES -->
+  <section class="section values-section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-label">NUESTROS PRINCIPIOS</span>
+        <h2 class="section-title">
+          Los valores que nos representan
+        </h2>
+        <p class="section-description">
+          Ocho principios que orientan nuestras decisiones, nuestro
+          trabajo y la manera en que nos relacionamos con pacientes,
+          familias y colaboradores.
+        </p>
+      </div>
+
+      <div class="values-grid">
+        {values.map((value) => {
+          const Icon = value.icon;
+
+          return (
+            <article class="value-card">
+              <div class="value-top">
+                <span class="value-number">{value.number}</span>
+
+                <div class="value-icon">
+                  <Icon size={25} />
+                </div>
+              </div>
+
+              <h3>{value.title}</h3>
+              <p>{value.description}</p>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- SUCURSALES -->
+  <section class="section network-section">
+    <div class="container">
+      <div class="network-heading">
+        <div>
+          <span class="section-label">NUESTRA RED</span>
+          <h2 class="section-title">
+            Cinco sucursales,
+            <span>un mismo compromiso.</span>
+          </h2>
+        </div>
+
+        <p>
+          Cada sucursal forma parte de una identidad institucional
+          compartida, guiada por la excelencia médica y el bienestar animal.
+        </p>
+      </div>
+
+      <div class="network-grid">
+        {branches.map((branch, index) => (
+          <a href={`/sucursales/${branch.slug}`} class="network-card">
+            <span class="network-number">
+              0{index + 1}
+            </span>
+
+            <div class="network-card-content">
+              <h3>{branch.name}</h3>
+              <span>
+                Conocer sucursal
+                <ArrowRight size={17} />
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="network-action">
+        <a href="/sucursales" class="btn-outline">
+          Explorar todas las sucursales
+          <ArrowRight size={18} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="about-cta">
+    <div class="container cta-content">
+      <span>GRUPO VETERINARIO DE ESPECIALIDADES DE PUEBLA</span>
+
+      <h2>
+        La vida y el bienestar animal
+        <span>son nuestro compromiso.</span>
+      </h2>
+
+      <p>
+        Conoce nuestras sucursales y encuentra la atención veterinaria
+        que necesitas.
+      </p>
+
+      <a href="/sucursales" class="cta-button">
+        Encuentra tu sucursal
+        <ArrowRight size={19} />
+      </a>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .about-hero {
+    position: relative;
+    min-height: 510px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--color-primary-dark);
+    color: white;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(107, 155, 203, 0.25), transparent 35%),
+      linear-gradient(110deg, var(--color-primary-dark), var(--color-primary));
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 90px;
+    padding-bottom: 90px;
+    max-width: 1200px;
+  }
+
+  .eyebrow,
+  .section-label,
+  .card-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .eyebrow {
+    color: #b8d5f2;
+    margin-bottom: 22px;
+  }
+
+  .hero-content h1 {
+    max-width: 850px;
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin-bottom: 25px;
+  }
+
+  .hero-content h1 span {
+    display: block;
+    color: #b8d5f2;
+  }
+
+  .hero-content > p {
+    max-width: 620px;
+    color: rgba(255, 255, 255, 0.83);
+    line-height: 1.8;
+    font-size: 17px;
+  }
+
+  .hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    color: white;
+    font-weight: 700;
+  }
+
+  .hero-decoration {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    right: -120px;
+    bottom: -250px;
+  }
+
+  .section {
+    padding: 95px 0;
+  }
+
+  .section-label {
+    color: var(--color-secondary);
+    margin-bottom: 15px;
+  }
+
+  .section-title {
+    color: var(--color-primary-dark);
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+  }
+
+  .section-title span {
+    color: var(--color-secondary);
+  }
+
+  .who-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .who-content p {
+    color: var(--color-text-muted);
+    line-height: 1.9;
+    margin-top: 18px;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    color: var(--color-primary);
+    font-weight: 800;
+  }
+
+  .who-card {
+    padding: 45px;
+    border-radius: 20px;
+    background: var(--color-primary-light);
+    border: 1px solid var(--color-border);
+  }
+
+  .who-icon,
+  .philosophy-icon,
+  .value-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-secondary);
+    background: white;
+    border-radius: 14px;
+  }
+
+  .who-icon {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 30px;
+  }
+
+  .who-card .card-label {
+    color: var(--color-secondary);
+  }
+
+  .who-card h3 {
+    font-size: 42px;
+    color: var(--color-primary-dark);
+    margin: 12px 0;
+  }
+
+  .who-card > p {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  .who-card-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--color-border);
+    margin-top: 30px;
+    padding-top: 22px;
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .philosophy-section {
+    background: var(--color-background);
+  }
+
+  .section-heading {
+    max-width: 700px;
+    margin: 0 auto 55px;
+    text-align: center;
+  }
+
+  .section-description {
+    color: var(--color-text-muted);
+    line-height: 1.8;
+  }
+
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .philosophy-card {
+    padding: 40px;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(23, 44, 112, 0.04);
+  }
+
+  .philosophy-icon {
+    width: 65px;
+    height: 65px;
+    margin-bottom: 28px;
+    background: var(--color-primary-light);
+  }
+
+  .philosophy-card .card-label {
+    color: var(--color-secondary);
+  }
+
+  .philosophy-card h3 {
+    color: var(--color-primary-dark);
+    font-size: 30px;
+    margin: 12px 0 20px;
+  }
+
+  .philosophy-card p {
+    color: var(--color-text-muted);
+    line-height: 1.85;
+    margin-top: 15px;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+
+  .value-card {
+    padding: 27px;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: white;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+
+  .value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(23, 44, 112, 0.08);
+  }
+
+  .value-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+
+  .value-number {
+    color: var(--color-accent);
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .value-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--color-primary-light);
+  }
+
+  .value-card h3 {
+    color: var(--color-primary-dark);
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  .value-card p {
+    color: var(--color-text-muted);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .network-section {
+    background: var(--color-background);
+  }
+
+  .network-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 50px;
+    margin-bottom: 45px;
+  }
+
+  .network-heading > p {
+    max-width: 400px;
+    color: var(--color-text-muted);
+    line-height: 1.8;
+  }
+
+  .network-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+  }
+
+  .network-card {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25px;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: 15px;
+    transition: .25s ease;
+  }
+
+  .network-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-secondary);
+    box-shadow: 0 12px 30px rgba(23, 44, 112, .08);
+  }
+
+  .network-number {
+    color: var(--color-accent);
+    font-weight: 800;
+    font-size: 13px;
+  }
+
+  .network-card h3 {
+    color: var(--color-primary-dark);
+    font-size: 19px;
+    margin-bottom: 15px;
+  }
+
+  .network-card-content > span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--color-secondary);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .network-action {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 25px;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-radius: 8px;
+    font-weight: 700;
+    transition: .2s ease;
+  }
+
+  .btn-outline:hover {
+    color: white;
+    background: var(--color-primary);
+  }
+
+  .about-cta {
+    padding: 85px 0;
+    background: var(--color-primary-dark);
+    color: white;
+    text-align: center;
+  }
+
+  .cta-content > span {
+    color: #b8d5f2;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .cta-content h2 {
+    max-width: 750px;
+    margin: 22px auto;
+    font-size: clamp(30px, 4vw, 45px);
+    line-height: 1.2;
+  }
+
+  .cta-content h2 span {
+    display: block;
+    color: #b8d5f2;
+  }
+
+  .cta-content p {
+    color: rgba(255,255,255,.8);
+    line-height: 1.8;
+  }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    background: white;
+    color: var(--color-primary-dark);
+    font-weight: 800;
+    transition: .2s ease;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-3px);
+    background: var(--color-primary-light);
+  }
+
+  @media (max-width: 1000px) {
+    .values-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .network-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .who-grid {
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .section {
+      padding: 70px 0;
+    }
+
+    .about-hero {
+      min-height: 470px;
+    }
+
+    .hero-content h1 {
+      letter-spacing: -1px;
+    }
+
+    .who-grid,
+    .philosophy-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .who-card {
+      padding: 30px;
+    }
+
+    .values-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .network-heading {
+      display: block;
+    }
+
+    .network-heading > p {
+      margin-top: 15px;
+    }
+
+    .network-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 420px) {
+    .network-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .philosophy-card {
+      padding: 28px;
+    }
+  }
+</style>

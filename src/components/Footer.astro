@@ -1,0 +1,120 @@
+<footer class="footer">
+    <div class="container">
+  
+      <div class="footer-main">
+  
+        <div class="footer-brand">
+          <h2>GVEP</h2>
+  
+          <p>
+            Grupo Veterinario de Especialidades de Puebla.
+          </p>
+  
+          <span>
+            Excelencia médica, compromiso con la vida.
+          </span>
+        </div>
+  
+        <div class="footer-column">
+          <h3>Navegación</h3>
+          <a href="/">Inicio</a>
+          <a href="/nosotros">Nosotros</a>
+          <a href="/servicios">Servicios</a>
+          <a href="/sucursales">Sucursales</a>
+        </div>
+  
+        <div class="footer-column">
+          <h3>Nuestras sucursales</h3>
+          <a href="/sucursales/clevet">Clevet</a>
+          <a href="/sucursales/animalopolis">Animalopolis</a>
+          <a href="/sucursales/cara-de-perro">Cara de Perro</a>
+          <a href="/sucursales/simivet">SiMiVet</a>
+          <a href="/sucursales/clevet-gatos">Clevet Gatos</a>
+        </div>
+  
+      </div>
+  
+      <div class="footer-bottom">
+        <p>© {new Date().getFullYear()} GVEP. Todos los derechos reservados.</p>
+        <p>Excelencia médica, compromiso con la vida.</p>
+      </div>
+  
+    </div>
+  </footer>
+  
+  <style>
+    .footer {
+      background: var(--color-primary-dark);
+      color: white;
+      padding: 65px 0 25px;
+    }
+  
+    .footer-main {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 50px;
+    }
+  
+    .footer-brand h2 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+  
+    .footer-brand p {
+      color: #D1DCE8;
+      margin-bottom: 10px;
+    }
+  
+    .footer-brand span {
+      color: #91C9DF;
+      font-size: 13px;
+    }
+  
+    .footer-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+  
+    .footer-column h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+  
+    .footer-column a {
+      font-size: 13px;
+      color: #C5D1DE;
+      transition: color 0.2s;
+    }
+  
+    .footer-column a:hover {
+      color: white;
+    }
+  
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 12px;
+      color: #B8C7D8;
+    }
+  
+    @media (max-width: 700px) {
+      .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+      }
+  
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+  
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+  </style>
