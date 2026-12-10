@@ -5,7 +5,9 @@ import {
   MapPin,
   Phone,
   ArrowLeft,
-  ExternalLink
+  ExternalLink,
+  MessageCircle,
+  Calendar
 } from 'lucide-astro';
 
 import {
@@ -30,17 +32,27 @@ interface Props {
 
 const { branch } = Astro.props as Props;
 
-const mapsUrl =
-  `https://www.google.com/maps/search/?api=1&query=${
-    encodeURIComponent(branch.address)
-  }`;
+const encodedAddress = encodeURIComponent(`${branch.name}, ${branch.address}`);
+
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
+
+// URL de mapa incrustado (iframe) generado automáticamente con la dirección de la sucursal
+const embedMapUrl = `https://maps.google.com/maps?q=${encodedAddress}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+
+// Número temporal de prueba (+52 221 572 79 72) mientras se confirman los oficiales por sucursal
+const TEST_WHATSAPP_NUMBER = '522215727972';
+const whatsappMessage = encodeURIComponent(
+  `Hola GVEP (${branch.name}), me gustaría solicitar información sobre sus servicios.`
+);
+const whatsappUrl = `https://wa.me/${TEST_WHATSAPP_NUMBER}?text=${whatsappMessage}`;
 ---
 
 <MainLayout
   title={`${branch.name} | GVEP`}
-  description={`${branch.description}. Consulta dirección y teléfonos de contacto.`}
+  description={`${branch.description}. Consulta dirección, mapa y teléfonos de contacto.`}
 >
 
+  <!-- SECCIÓN PRINCIPAL DE LA SUCURSAL -->
   <section class="branch-page">
 
     <div class="container">
@@ -111,24 +123,28 @@ const mapsUrl =
 
           </div>
 
-          <a
-            href={mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="maps-button"
-          >
-            Ver ubicación en Google Maps
-            <ExternalLink size={18} />
-          </a>
+          <div class="branch-hero-actions">
+            <a href="/citas" class="cta-appointment-button">
+              <Calendar size={18} />
+              Agendar cita en esta sucursal
+            </a>
+          </div>
 
         </div>
 
-        <div class="branch-visual">
+        <div class={`branch-visual ${branch.image ? 'has-photo' : 'has-logo'}`}>
 
-          {branch.logo ? (
+          {branch.image ? (
+            <img
+              src={branch.image}
+              alt={`Instalaciones de ${branch.name}`}
+              class="branch-photo"
+            />
+          ) : branch.logo ? (
             <img
               src={branch.logo}
               alt={`Logotipo de ${branch.name}`}
+              class="branch-logo"
             />
           ) : (
             <div class="branch-placeholder">
@@ -146,11 +162,77 @@ const mapsUrl =
 
   </section>
 
+  <!-- SECCIÓN VISÍTANOS + MAPA -->
+  <section class="visit-section">
+    <div class="container">
+
+      <div class="visit-header">
+        <span class="eyebrow">VISÍTANOS</span>
+        <h2>Estamos en {branch.city}.</h2>
+      </div>
+
+      <div class="visit-grid">
+
+        <!-- TARJETA DE CONTACTO -->
+        <div class="visit-card">
+          <p class="visit-address">{branch.address}</p>
+
+          <div class="visit-info-list">
+            <p>
+              <strong>Teléfono:</strong> {branch.phone.join(' · ')}
+            </p>
+            <p>
+              <strong>Emergencias:</strong> {branch.emergency}
+            </p>
+          </div>
+
+          <div class="visit-buttons">
+            <a
+              href={mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-maps"
+            >
+              Cómo llegar
+              <ExternalLink size={16} />
+            </a>
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-whatsapp"
+            >
+              <MessageCircle size={17} />
+              WhatsApp
+            </a>
+          </div>
+
+          <p class="visit-note">
+            Número de WhatsApp de prueba activo; disponibilidad y horarios sujetos a confirmación directa con la clínica.
+          </p>
+        </div>
+
+        <!-- MAPA INCRUSTADO -->
+        <div class="visit-map">
+          <iframe
+            src={embedMapUrl}
+            title={`Mapa de ubicación de ${branch.name} en ${branch.city}`}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
 </MainLayout>
 
 <style>
   .branch-page {
-    padding: 65px 0 110px;
+    padding: 65px 0 90px;
   }
 
   .back-link {
@@ -165,12 +247,13 @@ const mapsUrl =
 
   .branch-layout {
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 65px;
+    grid-template-columns: 0.95fr 1.25fr;
+    gap: 60px;
     align-items: center;
   }
 
   .eyebrow {
+    display: inline-block;
     color: var(--color-secondary);
     font-size: 12px;
     font-weight: 800;
@@ -193,8 +276,8 @@ const mapsUrl =
   .branch-contact {
     display: flex;
     flex-direction: column;
-    gap: 30px;
-    margin-bottom: 40px;
+    gap: 26px;
+    margin-bottom: 36px;
   }
 
   .contact-item {
@@ -206,12 +289,13 @@ const mapsUrl =
   .contact-item > svg {
     color: var(--color-secondary);
     flex-shrink: 0;
+    margin-top: 2px;
   }
 
   .contact-item div {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
   }
 
   .contact-item strong {
@@ -230,42 +314,71 @@ const mapsUrl =
     color: var(--color-primary);
   }
 
-  .maps-button {
+  .branch-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .cta-appointment-button {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    padding: 15px 22px;
+    gap: 10px;
+    padding: 15px 24px;
     background: var(--color-primary);
     color: white;
     border-radius: var(--radius-full);
     font-size: 13px;
     font-weight: 700;
-    transition: background 0.2s;
+    transition: background 0.2s, transform 0.2s;
   }
 
-  .maps-button:hover {
+  .cta-appointment-button:hover {
     background: var(--color-primary-dark);
+    transform: translateY(-2px);
   }
 
   .branch-visual {
-    min-height: 380px;
-    padding: 45px;
-    background: var(--color-primary-light);
+    width: 100%;
+    height: 540px;
     border-radius: var(--radius-lg);
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: var(--shadow-md);
   }
 
-  .branch-visual img {
+  .branch-visual.has-photo {
+    padding: 0;
+    background: var(--color-primary-dark);
+  }
+
+  .branch-photo {
     width: 100%;
-    max-height: 300px;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .branch-visual.has-logo {
+    padding: 45px;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+  }
+
+  .branch-logo {
+    width: 100%;
+    height: 100%;
+    max-height: 360px;
     object-fit: contain;
   }
 
   .branch-placeholder {
     text-align: center;
     color: var(--color-primary);
+    padding: 40px;
   }
 
   .branch-placeholder span {
@@ -284,24 +397,162 @@ const mapsUrl =
     color: var(--color-text-muted);
   }
 
-  @media (max-width: 850px) {
+  /* SECCIÓN VISÍTANOS */
+  .visit-section {
+    padding: 80px 0 110px;
+    background: var(--color-primary-light);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .visit-header {
+    margin-bottom: 36px;
+  }
+
+  .visit-header h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--color-primary-dark);
+    margin-top: 10px;
+    line-height: 1.15;
+  }
+
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .visit-card {
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .visit-address {
+    font-size: 16px;
+    color: var(--color-text);
+    line-height: 1.7;
+    margin-bottom: 22px;
+  }
+
+  .visit-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .visit-info-list p {
+    font-size: 15px;
+    color: var(--color-text-muted);
+  }
+
+  .visit-info-list strong {
+    color: var(--color-primary-dark);
+  }
+
+  .visit-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .btn-maps,
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .btn-maps {
+    background: var(--color-primary);
+    color: white;
+  }
+
+  .btn-maps:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+  }
+
+  .btn-whatsapp {
+    background: #16a34a;
+    color: white;
+  }
+
+  .btn-whatsapp:hover {
+    background: #15803d;
+    transform: translateY(-2px);
+  }
+
+  .visit-note {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .visit-map {
+    min-height: 360px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: white;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .visit-map iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    border: 0;
+    display: block;
+  }
+
+  @media (max-width: 900px) {
     .branch-layout {
       grid-template-columns: 1fr;
       gap: 45px;
     }
 
     .branch-visual {
-      min-height: 280px;
+      height: 400px;
+    }
+
+    .visit-grid {
+      grid-template-columns: 1fr;
     }
   }
 
   @media (max-width: 550px) {
     .branch-page {
-      padding: 45px 0 75px;
+      padding: 45px 0 70px;
     }
 
     .branch-visual {
+      height: 320px;
+    }
+
+    .branch-visual.has-logo {
       padding: 25px;
+    }
+
+    .visit-section {
+      padding: 60px 0 80px;
+    }
+
+    .visit-card {
+      padding: 26px 22px;
     }
   }
 </style>

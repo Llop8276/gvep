@@ -8,6 +8,9 @@ export interface Branch {
   phone: string[];
   emergency: string;
   logo?: string;
+  image?: string;
+  mapUrl?: string;
+  embedQuery?: string;
 }
 
 export const branches: Branch[] = [
@@ -21,6 +24,7 @@ export const branches: Branch[] = [
     city: "Cuautlancingo",
     phone: ["222 887 9237", "222 890 5622"],
     emergency: "555 989 3977",
+    logo: "/images/logos/clevet_logo.jpeg",
   },
   {
     id: 2,
@@ -28,10 +32,14 @@ export const branches: Branch[] = [
     slug: "animalopolis",
     description: "Servicios Médicos Veterinarios",
     address:
-      "Paseo Segovia s/n, Local 5, Real Segovia, Huejotzingo, Puebla, C.P. 74160",
+      "Paseo Segovia 101, Local 5, Real Segovia, Santiago Mextla, Huejotzingo, Puebla, C.P. 74160",
     city: "Huejotzingo",
     phone: ["227 688 0662"],
     emergency: "555 989 3977",
+    logo: "/images/logos/animalopolis_logo.jpeg",
+    image: "/images/sucursales/animalopolis.jpeg",
+    mapUrl: "https://maps.app.goo.gl/SpDssgJxAjNrEQTR9",
+    embedQuery: "Paseo Segovia 101, Real Segovia, 74160 Huejotzingo, Puebla",
   },
   {
     id: 3,
@@ -43,6 +51,8 @@ export const branches: Branch[] = [
     city: "San Andrés Cholula",
     phone: ["222 961 3674", "222 961 3675"],
     emergency: "555 989 3977",
+    logo: "/images/logos/caradeperro_logo.jpeg",
+    image: "/images/sucursales/caradeperro.jpeg",
   },
   {
     id: 4,
@@ -54,6 +64,7 @@ export const branches: Branch[] = [
     city: "Cuautlancingo",
     phone: ["555 989 3977"],
     emergency: "555 989 3977",
+    logo: "/images/logos/simivet_logo.jpeg",
   },
   {
     id: 5,

@@ -2,6 +2,4 @@
 
 import { defineConfig } from "astro/config";
 
-export default defineConfig({
-  base: "/gvep",
-});
+export default defineConfig({});

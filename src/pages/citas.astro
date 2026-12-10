@@ -1,0 +1,883 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { branches } from '../data/branches';
+
+import {
+  Calendar,
+  MapPin,
+  PawPrint,
+  User,
+  Phone,
+  MessageCircle,
+  ShieldCheck,
+  CheckCircle2,
+  AlertCircle,
+  ArrowRight
+} from 'lucide-astro';
+
+const serviceCategories = [
+  'Medicina veterinaria general',
+  'Hospitalización y urgencias',
+  'Cirugía veterinaria',
+  'Diagnóstico por imagen',
+  'Laboratorio clínico veterinario',
+  'Medicina preventiva (Vacunación / Desparasitación)',
+  'Odontología veterinaria',
+  'Medicina felina especializada',
+  'Estética canina y felina',
+  'Pensión y estancia para mascotas',
+  'Especialidades veterinarias',
+  'Otro servicio / Consulta general'
+];
+
+const speciesOptions = [
+  'Perro',
+  'Gato',
+  'Conejo',
+  'Roedor',
+  'Ave de compañía',
+  'Reptil',
+  'Otra especie de compañía'
+];
+
+// Número temporal de prueba para envíos de WhatsApp (+52 221 572 79 72)
+const TEST_WHATSAPP_NUMBER = '522215727972';
+
+const branchesForForm = branches.map((branch) => ({
+  id: branch.id,
+  name: branch.name,
+  city: branch.city,
+  address: branch.address,
+  displayPhone: branch.phone[0],
+  whatsappNumber: TEST_WHATSAPP_NUMBER
+}));
+---
+
+<MainLayout
+  title="Agendar Cita | GVEP - Grupo Veterinario de Especialidades de Puebla"
+  description="Solicita una cita veterinaria en cualquiera de nuestras cinco sucursales GVEP en Puebla mediante WhatsApp."
+>
+  <!-- HERO -->
+  <section class="appointments-hero">
+    <div class="container hero-content">
+      <span class="eyebrow">SOLICITUD DE CITA</span>
+
+      <h1>
+        Agenda la atención de tu mascota
+        <span>de forma rápida y directa.</span>
+      </h1>
+
+      <p>
+        Selecciona la sucursal GVEP de tu preferencia, completa los datos
+        de tu mascota y envía tu solicitud directamente por WhatsApp para
+        confirmar disponibilidad de horario.
+      </p>
+
+      <div class="hero-steps">
+        <div class="step-pill">
+          <span>01</span>
+          <p>Elige sucursal y servicio</p>
+        </div>
+        <div class="step-pill">
+          <span>02</span>
+          <p>Ingresa datos de tu mascota</p>
+        </div>
+        <div class="step-pill">
+          <span>03</span>
+          <p>Confirma por WhatsApp</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULARIO + PANEL INFORMATIVO -->
+  <section class="booking-section">
+    <div class="container booking-grid">
+
+      <!-- FORMULARIO -->
+      <div class="form-card">
+        <div class="form-header">
+          <span class="section-label">FORMULARIO DE SOLICITUD</span>
+          <h2>Datos para tu cita</h2>
+          <p>
+            Completa los campos marcados con <strong>*</strong>. Al finalizar,
+            se abrirá WhatsApp con tu solicitud lista para enviar.
+          </p>
+        </div>
+
+        <form id="appointment-form" novalidate>
+          <!-- BLOQUE 1: SUCURSAL Y SERVICIO -->
+          <div class="form-group-block">
+            <h3>
+              <MapPin size={19} />
+              1. Sucursal y servicio requerido
+            </h3>
+
+            <div class="fields-grid">
+              <div class="field full-width">
+                <label for="branch">Sucursal GVEP *</label>
+                <select id="branch" name="branch" required>
+                  <option value="" disabled selected>Selecciona una sucursal...</option>
+                  {branchesForForm.map((b) => (
+                    <option
+                      value={b.name}
+                      data-wa={b.whatsappNumber}
+                      data-phone={b.displayPhone}
+                      data-address={b.address}
+                    >
+                      {b.name} — {b.city}
+                    </option>
+                  ))}
+                </select>
+                <span class="field-error" id="error-branch"></span>
+              </div>
+
+              <div class="field full-width">
+                <label for="service">Servicio de interés *</label>
+                <select id="service" name="service" required>
+                  <option value="" disabled selected>Selecciona un servicio...</option>
+                  {serviceCategories.map((srv) => (
+                    <option value={srv}>{srv}</option>
+                  ))}
+                </select>
+                <span class="field-error" id="error-service"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOQUE 2: FECHA Y HORARIO PREFERIDO -->
+          <div class="form-group-block">
+            <h3>
+              <Calendar size={19} />
+              2. Fecha y horario preferido
+            </h3>
+
+            <div class="fields-grid two-cols">
+              <div class="field">
+                <label for="date">Fecha preferida *</label>
+                <input type="date" id="date" name="date" required />
+                <span class="field-error" id="error-date"></span>
+              </div>
+
+              <div class="field">
+                <label for="time">Horario aproximado *</label>
+                <select id="time" name="time" required>
+                  <option value="" disabled selected>Selecciona un turno...</option>
+                  <option value="Mañana (09:00 - 12:00 hrs)">Mañana (09:00 - 12:00 hrs)</option>
+                  <option value="Mediodía (12:00 - 15:00 hrs)">Mediodía (12:00 - 15:00 hrs)</option>
+                  <option value="Tarde (15:00 - 18:00 hrs)">Tarde (15:00 - 18:00 hrs)</option>
+                  <option value="Tarde-Noche (18:00 - 20:00 hrs)">Tarde-Noche (18:00 - 20:00 hrs)</option>
+                </select>
+                <span class="field-error" id="error-time"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOQUE 3: DATOS DEL PROPIETARIO -->
+          <div class="form-group-block">
+            <h3>
+              <User size={19} />
+              3. Datos del propietario
+            </h3>
+
+            <div class="fields-grid two-cols">
+              <div class="field">
+                <label for="ownerName">Nombre completo *</label>
+                <input
+                  type="text"
+                  id="ownerName"
+                  name="ownerName"
+                  placeholder="Ej. Laura Hernández"
+                  required
+                />
+                <span class="field-error" id="error-ownerName"></span>
+              </div>
+
+              <div class="field">
+                <label for="ownerPhone">Teléfono de contacto *</label>
+                <input
+                  type="tel"
+                  id="ownerPhone"
+                  name="ownerPhone"
+                  placeholder="Ej. 222 123 4567"
+                  required
+                />
+                <span class="field-error" id="error-ownerPhone"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOQUE 4: DATOS DE LA MASCOTA -->
+          <div class="form-group-block">
+            <h3>
+              <PawPrint size={19} />
+              4. Datos de la mascota
+            </h3>
+
+            <div class="fields-grid two-cols">
+              <div class="field">
+                <label for="petName">Nombre de la mascota *</label>
+                <input
+                  type="text"
+                  id="petName"
+                  name="petName"
+                  placeholder="Ej. Max"
+                  required
+                />
+                <span class="field-error" id="error-petName"></span>
+              </div>
+
+              <div class="field">
+                <label for="petSpecies">Especie *</label>
+                <select id="petSpecies" name="petSpecies" required>
+                  <option value="" disabled selected>Selecciona especie...</option>
+                  {speciesOptions.map((sp) => (
+                    <option value={sp}>{sp}</option>
+                  ))}
+                </select>
+                <span class="field-error" id="error-petSpecies"></span>
+              </div>
+
+              <div class="field">
+                <label for="petBreed">Raza (opcional)</label>
+                <input
+                  type="text"
+                  id="petBreed"
+                  name="petBreed"
+                  placeholder="Ej. Mestizo, Schnauzer, Siamés..."
+                />
+              </div>
+
+              <div class="field">
+                <label for="petAge">Edad aproximada (opcional)</label>
+                <input
+                  type="text"
+                  id="petAge"
+                  name="petAge"
+                  placeholder="Ej. 2 años, 6 meses..."
+                />
+              </div>
+
+              <div class="field full-width">
+                <label for="notes">Motivo de consulta o síntomas (opcional)</label>
+                <textarea
+                  id="notes"
+                  name="notes"
+                  rows="3"
+                  placeholder="Describe brevemente el motivo de tu visita, vacunas pendientes o síntomas observados..."
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- AVISO -->
+          <div class="form-disclaimer">
+            <AlertCircle size={20} />
+            <p>
+              <strong>Importante:</strong> El envío de este formulario genera una solicitud
+              por WhatsApp. La disponibilidad del servicio, especialidad y horario exacto
+              será confirmada directamente por el personal de la sucursal.
+            </p>
+          </div>
+
+          <!-- BOTÓN DE ENVÍO -->
+          <button type="submit" class="submit-wa-button">
+            <MessageCircle size={20} />
+            Solicitar cita por WhatsApp
+            <ArrowRight size={18} />
+          </button>
+        </form>
+      </div>
+
+      <!-- COLUMNA LATERAL: VISTA PREVIA Y AYUDA -->
+      <aside class="booking-sidebar">
+        <!-- TARJETA DE SUCURSAL SELECCIONADA -->
+        <div class="sidebar-card branch-preview-card" id="branch-preview">
+          <span class="card-eyebrow">SUCURSAL SELECCIONADA</span>
+          <h3 id="preview-branch-name">Elige una sucursal</h3>
+          <p id="preview-branch-address">
+            Selecciona una de nuestras cinco clínicas en el formulario para ver su ubicación y teléfono directo.
+          </p>
+
+          <div class="preview-meta" id="preview-meta" hidden>
+            <div>
+              <Phone size={16} />
+              <span id="preview-branch-phone"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETA DE CÓMO FUNCIONA -->
+        <div class="sidebar-card info-card">
+          <div class="info-icon">
+            <ShieldCheck size={28} />
+          </div>
+
+          <h3>¿Cómo funciona?</h3>
+
+          <ul class="how-list">
+            <li>
+              <CheckCircle2 size={17} />
+              <span>No necesitas crear cuenta ni contraseña.</span>
+            </li>
+            <li>
+              <CheckCircle2 size={17} />
+              <span>Tu solicitud se envía directo al chat de la sucursal.</span>
+            </li>
+            <li>
+              <CheckCircle2 size={17} />
+              <span>Un asesor confirmará el horario disponible.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- TARJETA DE EMERGENCIAS -->
+        <div class="sidebar-card emergency-sidebar-card">
+          <span class="emergency-tag">ATENCIÓN DE URGENCIAS</span>
+          <h3>¿Es una emergencia médica?</h3>
+          <p>
+            Si tu mascota requiere atención inmediata, comunícate por teléfono
+            a nuestra línea de emergencias antes de acudir.
+          </p>
+          <a href="tel:5559893977" class="emergency-call-btn">
+            <Phone size={17} />
+            Llamar a emergencias: 555 989 3977
+          </a>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+</MainLayout>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('appointment-form');
+    const branchSelect = document.getElementById('branch');
+    const dateInput = document.getElementById('date');
+
+    const previewName = document.getElementById('preview-branch-name');
+    const previewAddress = document.getElementById('preview-branch-address');
+    const previewMeta = document.getElementById('preview-meta');
+    const previewPhone = document.getElementById('preview-branch-phone');
+
+    // Establecer fecha mínima como hoy (usando hora local)
+    if (dateInput) {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      dateInput.min = `${year}-${month}-${day}`;
+    }
+
+    // Actualizar tarjeta lateral al cambiar de sucursal
+    if (branchSelect) {
+      branchSelect.addEventListener('change', () => {
+        const selectedOption = branchSelect.options[branchSelect.selectedIndex];
+        if (!selectedOption || !selectedOption.value) return;
+
+        const address = selectedOption.dataset.address || '';
+        const phone = selectedOption.dataset.phone || '';
+
+        if (previewName) previewName.textContent = selectedOption.value;
+        if (previewAddress) previewAddress.textContent = address;
+        if (previewPhone) previewPhone.textContent = phone;
+        if (previewMeta) previewMeta.hidden = false;
+      });
+    }
+
+    // Validación y envío a WhatsApp
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        document.querySelectorAll('.field-error').forEach((el) => {
+          el.textContent = '';
+        });
+        document.querySelectorAll('.has-error').forEach((el) => {
+          el.classList.remove('has-error');
+        });
+
+        let isValid = true;
+
+        const showError = (fieldId, message) => {
+          const input = document.getElementById(fieldId);
+          const errorEl = document.getElementById('error-' + fieldId);
+          if (input) input.classList.add('has-error');
+          if (errorEl) errorEl.textContent = message;
+          isValid = false;
+        };
+
+        const branchVal = branchSelect ? branchSelect.value : '';
+        const serviceEl = document.getElementById('service');
+        const serviceVal = serviceEl ? serviceEl.value : '';
+        const dateVal = dateInput ? dateInput.value : '';
+        const timeEl = document.getElementById('time');
+        const timeVal = timeEl ? timeEl.value : '';
+        const ownerNameEl = document.getElementById('ownerName');
+        const ownerNameVal = ownerNameEl ? ownerNameEl.value.trim() : '';
+        const ownerPhoneEl = document.getElementById('ownerPhone');
+        const ownerPhoneVal = ownerPhoneEl ? ownerPhoneEl.value.trim() : '';
+        const petNameEl = document.getElementById('petName');
+        const petNameVal = petNameEl ? petNameEl.value.trim() : '';
+        const petSpeciesEl = document.getElementById('petSpecies');
+        const petSpeciesVal = petSpeciesEl ? petSpeciesEl.value : '';
+        const petBreedEl = document.getElementById('petBreed');
+        const petBreedVal = petBreedEl ? petBreedEl.value.trim() : '';
+        const petAgeEl = document.getElementById('petAge');
+        const petAgeVal = petAgeEl ? petAgeEl.value.trim() : '';
+        const notesEl = document.getElementById('notes');
+        const notesVal = notesEl ? notesEl.value.trim() : '';
+
+        if (!branchVal) showError('branch', 'Selecciona una sucursal.');
+        if (!serviceVal) showError('service', 'Selecciona el servicio que necesitas.');
+        if (!dateVal) showError('date', 'Selecciona una fecha preferida.');
+        if (!timeVal) showError('time', 'Selecciona un horario aproximado.');
+        if (!ownerNameVal) showError('ownerName', 'Ingresa tu nombre completo.');
+        if (!ownerPhoneVal || ownerPhoneVal.replace(/\D/g, '').length < 8) {
+          showError('ownerPhone', 'Ingresa un teléfono válido de al menos 8 dígitos.');
+        }
+        if (!petNameVal) showError('petName', 'Ingresa el nombre de tu mascota.');
+        if (!petSpeciesVal) showError('petSpecies', 'Selecciona la especie de tu mascota.');
+
+        if (!isValid) {
+          const firstError = document.querySelector('.has-error');
+          if (firstError) firstError.focus();
+          return;
+        }
+
+        const dateParts = dateVal.split('-');
+        const formattedDate = `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
+
+        const selectedOption = branchSelect.options[branchSelect.selectedIndex];
+        const whatsappNumber = (selectedOption && selectedOption.dataset.wa) || '522215727972';
+
+        const lines = [
+          `Hola *GVEP (${branchVal})*, me gustaría solicitar una cita veterinaria:`,
+          '',
+          `*Sucursal:* ${branchVal}`,
+          `*Servicio:* ${serviceVal}`,
+          `*Fecha preferida:* ${formattedDate}`,
+          `*Horario:* ${timeVal}`,
+          '',
+          '*Datos del propietario:*',
+          `- Nombre: ${ownerNameVal}`,
+          `- Teléfono: ${ownerPhoneVal}`,
+          '',
+          '*Datos de la mascota:*',
+          `- Nombre: ${petNameVal}`,
+          `- Especie: ${petSpeciesVal}`
+        ];
+
+        if (petBreedVal) lines.push(`- Raza: ${petBreedVal}`);
+        if (petAgeVal) lines.push(`- Edad: ${petAgeVal}`);
+        if (notesVal) {
+          lines.push('');
+          lines.push(`*Motivo / Observaciones:* ${notesVal}`);
+        }
+
+        lines.push('');
+        lines.push('Quedo atento(a) a la confirmación de disponibilidad. ¡Gracias!');
+
+        const message = encodeURIComponent(lines.join('\n'));
+        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      });
+    }
+  });
+</script>
+
+<style>
+  .appointments-hero {
+    padding: 95px 0 80px;
+    color: white;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(107, 155, 203, 0.24), transparent 32%),
+      linear-gradient(115deg, var(--color-primary-dark), var(--color-primary));
+  }
+
+  .eyebrow,
+  .section-label,
+  .card-eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .eyebrow {
+    color: #b8d5f2;
+    margin-bottom: 20px;
+  }
+
+  .hero-content h1 {
+    max-width: 820px;
+    font-size: clamp(36px, 5.5vw, 60px);
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+    margin-bottom: 22px;
+  }
+
+  .hero-content h1 span {
+    display: block;
+    color: #b8d5f2;
+  }
+
+  .hero-content > p {
+    max-width: 630px;
+    color: rgba(255, 255, 255, 0.84);
+    line-height: 1.85;
+    font-size: 16px;
+  }
+
+  .hero-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 38px;
+  }
+
+  .step-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .step-pill span {
+    font-size: 12px;
+    font-weight: 800;
+    color: #b8d5f2;
+  }
+
+  .step-pill p {
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+  }
+
+  .booking-section {
+    padding: 75px 0 100px;
+    background: var(--color-background);
+  }
+
+  .booking-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .form-card {
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .form-header {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .section-label {
+    color: var(--color-secondary);
+    margin-bottom: 10px;
+  }
+
+  .form-header h2 {
+    color: var(--color-primary-dark);
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .form-header p {
+    color: var(--color-text-muted);
+    font-size: 14px;
+  }
+
+  .form-group-block {
+    margin-bottom: 32px;
+  }
+
+  .form-group-block h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    color: var(--color-primary-dark);
+    margin-bottom: 18px;
+  }
+
+  .form-group-block h3 svg {
+    color: var(--color-secondary);
+  }
+
+  .fields-grid {
+    display: grid;
+    gap: 18px;
+  }
+
+  .fields-grid.two-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .field.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .field label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 13px 15px;
+    font-family: var(--font-primary);
+    font-size: 14px;
+    color: var(--color-text);
+    background: #f8fafc;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    background: white;
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 0 3px rgba(23, 101, 165, 0.12);
+  }
+
+  .field input.has-error,
+  .field select.has-error {
+    border-color: #b42318;
+    background: #fff8f7;
+  }
+
+  .field-error {
+    font-size: 12px;
+    font-weight: 600;
+    color: #b42318;
+    min-height: 16px;
+  }
+
+  .form-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    margin-bottom: 24px;
+  }
+
+  .form-disclaimer svg {
+    flex-shrink: 0;
+    color: var(--color-secondary);
+    margin-top: 2px;
+  }
+
+  .form-disclaimer p {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .submit-wa-button {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 17px 24px;
+    border: none;
+    border-radius: 12px;
+    background: #15803d;
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .submit-wa-button:hover {
+    background: #166534;
+    transform: translateY(-2px);
+  }
+
+  .booking-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    position: sticky;
+    top: 105px;
+  }
+
+  .sidebar-card {
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    padding: 28px;
+  }
+
+  .branch-preview-card {
+    border-top: 4px solid var(--color-primary);
+  }
+
+  .card-eyebrow {
+    color: var(--color-secondary);
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+
+  .branch-preview-card h3 {
+    color: var(--color-primary-dark);
+    font-size: 21px;
+    margin-bottom: 10px;
+  }
+
+  .branch-preview-card p {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .preview-meta {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .preview-meta div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .info-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: var(--color-primary-light);
+    color: var(--color-secondary);
+    margin-bottom: 18px;
+  }
+
+  .info-card h3 {
+    color: var(--color-primary-dark);
+    font-size: 19px;
+    margin-bottom: 16px;
+  }
+
+  .how-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .how-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .how-list li svg {
+    flex-shrink: 0;
+    color: var(--color-secondary);
+    margin-top: 2px;
+  }
+
+  .emergency-sidebar-card {
+    background: #fff8f7;
+    border-color: #f1c8c5;
+  }
+
+  .emergency-tag {
+    display: inline-block;
+    color: #b42318;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+  }
+
+  .emergency-sidebar-card h3 {
+    color: var(--color-primary-dark);
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .emergency-sidebar-card p {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .emergency-call-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: #b42318;
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    transition: background 0.2s;
+  }
+
+  .emergency-call-btn:hover {
+    background: #8e1c13;
+  }
+
+  @media (max-width: 950px) {
+    .booking-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .booking-sidebar {
+      position: static;
+    }
+  }
+
+  @media (max-width: 650px) {
+    .form-card {
+      padding: 25px 20px;
+    }
+
+    .fields-grid.two-cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
