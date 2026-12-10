@@ -40,8 +40,7 @@ const speciesOptions = [
   'Otra especie de compañía'
 ];
 
-// Número temporal de prueba para envíos de WhatsApp (+52 221 572 79 72)
-const TEST_WHATSAPP_NUMBER = '522215727972';
+const TEST_WHATSAPP_NUMBER = '525559893977';
 
 const branchesForForm = branches.map((branch) => ({
   id: branch.id,
@@ -450,7 +449,7 @@ const branchesForForm = branches.map((branch) => ({
         const formattedDate = `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
 
         const selectedOption = branchSelect.options[branchSelect.selectedIndex];
-        const whatsappNumber = (selectedOption && selectedOption.dataset.wa) || '522215727972';
+        const whatsappNumber = (selectedOption && selectedOption.dataset.wa) || '525559893977';
 
         const lines = [
           `Hola *GVEP (${branchVal})*, me gustaría solicitar una cita veterinaria:`,
