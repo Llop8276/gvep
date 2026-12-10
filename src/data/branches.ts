@@ -25,6 +25,7 @@ export const branches: Branch[] = [
     phone: ["222 887 9237", "222 890 5622"],
     emergency: "555 989 3977",
     logo: "/images/logos/clevet_logo.jpeg",
+    image: "/images/sucursales/clevet.jpeg",
   },
   {
     id: 2,
@@ -65,6 +66,7 @@ export const branches: Branch[] = [
     phone: ["555 989 3977"],
     emergency: "555 989 3977",
     logo: "/images/logos/simivet_logo.jpeg",
+    image: "/images/sucursales/simivet.jpeg",
   },
   {
     id: 5,
@@ -77,5 +79,6 @@ export const branches: Branch[] = [
     phone: ["222 488 1628"],
     emergency: "555 989 3977",
     logo: "/images/logos/clevet-gatos.jpeg",
+    image: "/images/sucursales/clevet_gatos.jpeg",
   },
 ];
